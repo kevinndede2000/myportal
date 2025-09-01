@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report for {{ student.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Report for {{ student.name }} ({{ student.adm_no }})</h1>
+
+    <p>Total Score: {{ student.total }}</p>
+    <p>Average Score: {{ student.average }}</p>
+    <p>Rank: {{ student.rank }}</p>
+
+    <h2>Subjects</h2>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Subject Type</th>
+            <th>Subject</th>
+            <th>Score</th>
+            <th>Comment</th>
+            <th>Sentiment</th>
+        </tr>
+        {% for stype in ['compulsory','optional'] %}
+            {% if stype in student %}
+                {% for sub, info in student[stype].items() %}
+                <tr>
+                    <td>{{ stype.capitalize() }}</td>
+                    <td>{{ sub }}</td>
+                    <td>{{ info.score }}</td>
+                    <td>{{ info.comment }}</td>
+                    <td>{{ info.sentiment }}</td>
+                </tr>
+                {% endfor %}
+            {% endif %}
+        {% endfor %}
+    </table>
+
+    <a href="/">Back to Dashboard</a>
+</body>
+</html>

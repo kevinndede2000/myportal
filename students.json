@@ -1,0 +1,16 @@
+[
+    {
+        "adm_no": "123",
+        "name": "WYCLIFFE OTIENO",
+        "compulsory": {
+            "Mathematics": {
+                "score": 90,
+                "comment": "good",
+                "sentiment": "Positive"
+            }
+        },
+        "total": 90,
+        "average": 90.0,
+        "rank": 1
+    }
+]
